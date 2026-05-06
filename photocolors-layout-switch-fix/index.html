@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoColors 色卡工具</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambientBg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <main class="app appShell">
+    <section class="panel controls controlsPro">
+      <div>
+        <p class="eyebrow">Local Web Tool</p>
+        <h1>PhotoColors 色卡生成器</h1>
+        <p class="heroSubline">Upload image · Extract palette · Export poster</p>
+      </div>
+
+      <label class="uploadBox" id="uploadBox" for="fileInput">
+        <input id="fileInput" type="file" accept="image/*" />
+        <div class="uploadEmpty">
+          <span class="uploadIcon">＋</span>
+          <strong>选择图片</strong>
+          <small>JPG / PNG / WEBP · 支持拖拽 / 粘贴</small>
+        </div>
+        <div class="uploadPreviewWrap" aria-hidden="true">
+          <img id="uploadPreview" class="uploadPreview" alt="" />
+          <div class="uploadOverlay">
+            <strong>更换图片</strong>
+            <small id="uploadMeta">拖拽或点击重新选择</small>
+          </div>
+        </div>
+      </label>
+
+      <div class="fieldGroup">
+        <label>标题文字</label>
+        <input id="titleInput" type="text" value="PhotoColors" />
+      </div>
+
+      <div class="fieldGroup two">
+        <div>
+          <label>圆角</label>
+          <input id="radiusInput" type="range" min="20" max="80" value="52" />
+        </div>
+        <div>
+          <label>色卡模糊</label>
+          <input id="blurInput" type="range" min="4" max="30" value="18" />
+        </div>
+      </div>
+
+      <div class="fieldGroup two">
+        <div>
+          <label>色卡大小</label>
+          <input id="cardSizeInput" type="range" min="60" max="88" value="72" />
+        </div>
+        <div>
+          <label>色卡位置</label>
+          <button id="resetCardBtn" class="miniBtn" type="button">重置居中</button>
+          <small class="aiLayoutHint">AI 布局会自动避开画面高细节区域</small>
+        </div>
+      </div>
+
+      <div class="fieldGroup">
+        <label>背景取色</label>
+        <div class="segmented">
+          <button class="active" data-bg="auto">自动主色</button>
+          <button data-bg="dark">暗灰</button>
+          <button data-bg="soft">柔和</button>
+        </div>
+      </div>
+
+      <div class="fieldGroup">
+        <label>背景风格</label>
+        <div class="segmented bgStyleSegmented bgStyleSegmentedPro">
+          <button class="active" data-bg-style="aurora">Aurora</button>
+          <button data-bg-style="studio">Studio</button>
+          <button data-bg-style="mesh">Mesh</button>
+          <button data-bg-style="dark">Dark</button>
+          <button data-bg-style="clean">Clean</button>
+        </div>
+      </div>
+
+      <div class="fieldGroup">
+        <label>预览布局</label>
+        <div class="segmented layoutSegmented">
+          <button class="active" data-layout="balanced">均衡</button>
+          <button data-layout="focus">大图</button>
+          <button data-layout="compact">紧凑</button>
+          <button data-layout="ai">AI 布局</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="randomBtn" class="secondary">重新取色</button>
+        <button id="downloadBtn" class="primary">导出 PNG</button>
+      </div>
+    </section>
+
+    <section class="previewWrap previewPro">
+      <div class="previewHeader">
+        <div>
+          <p>Live Preview</p>
+          <strong>色卡照片预览</strong>
+        </div>
+        <span>720 × 1020</span>
+      </div>
+      <div class="previewStage">
+        <div class="posterGlow" aria-hidden="true"></div>
+        <div id="poster" class="poster">
+        <header class="topbar">
+          <h2 id="posterTitle">PhotoColors</h2>
+        </header>
+
+        <div id="photoFrame" class="photoFrame empty">
+          <div class="placeholder">上传图片后生成色卡</div>
+          <img id="mainImage" alt="uploaded" />
+          <div id="paletteCard" class="paletteCard" title="拖拽移动色卡">
+            <div class="paletteGrid" id="paletteGrid"></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="copyToast" class="copyToast" aria-live="polite">已复制</div>
+
+  <canvas id="workCanvas" hidden></canvas>
+  <script src="./script.js"></script>
+</body>
+</html>
